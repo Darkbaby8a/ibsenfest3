@@ -58,6 +58,7 @@
     if (
       !m ||
       m.ganador ||
+      m.cerrado ||
       typeof x.id !== "string" ||
       !m.jugadores.some(function (j) {
         return j.slot === x.slot;
@@ -263,8 +264,25 @@
   barra.append(pestana);
   vista();
 
+  // Agrega la votación de campeón: se cierra con el primer resultado
   window.votacion = function (lista_) {
-    partidos = lista_;
+    var todos = [];
+    lista_.forEach(function (m) {
+      if (m.id.length === 1) todos = todos.concat(m.jugadores);
+    });
+    var fin = lista_.filter(function (m) {
+      return m.id === "FIN";
+    })[0];
+    var campeon = {
+      id: "CAMPEON",
+      titulo: "¿Quién ganará el torneo?",
+      jugadores: todos,
+      ganador: fin ? fin.ganador : null,
+      cerrado: lista_.some(function (m) {
+        return m.ganador;
+      }),
+    };
+    partidos = [campeon].concat(lista_);
     pintar();
   };
 
@@ -276,7 +294,7 @@
         ? "Un voto por dispositivo en cada combate. No se puede cambiar."
         : "Esperando al organizador…");
     var orden = partidos.slice().sort(function (a, b) {
-      return !!a.ganador - !!b.ganador;
+      return !!(a.ganador || a.cerrado) - !!(b.ganador || b.cerrado);
     });
     lista.replaceChildren.apply(
       lista,
@@ -298,7 +316,7 @@
           el(
             "small",
             "",
-            (m.ganador ? "Votación cerrada" : "Votación abierta") +
+            (m.ganador || m.cerrado ? "Votación cerrada" : "Votación abierta") +
               ", " +
               validos.length +
               " votos",
@@ -321,7 +339,7 @@
           );
           b.type = "button";
           b.style.setProperty("--p", p + "%");
-          b.disabled = !conectado || !!mio || !!m.ganador;
+          b.disabled = !conectado || !!mio || !!m.ganador || !!m.cerrado;
           b.onclick = function () {
             var voto = { combate: m.id, slot: j.slot, id: miId };
             if (admin) recibirVoto(voto);
