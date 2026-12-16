@@ -172,3 +172,7 @@ footer{padding:36px 0 60px;color:var(--mute);font-size:14px}
   .vs-row.n3 .vs-photo{width:min(42vw,150px)}
   .vs-row.n3 .vs-badge{font-size:44px}
 }
+.vs-row.n5{flex-wrap:wrap}
+.vs-row.n5 .fighter{flex:0 1 150px}
+.vs-row.n5 .vs-badge{display:none}
+.vs-row.n5 .fighter h3{font-size:24px}

@@ -177,7 +177,17 @@
             if (x.slot && x.slot !== winner) out.push({ slot: x.slot });
           });
         } else {
-          out.push({ slot: null, label: "Perdedor de " + M[e.lose].title });
+          var perdedores = M[e.lose].entries.length - 1;
+          for (var i = 0; i < perdedores; i++) {
+            out.push({
+              slot: null,
+              label:
+                "Perdedor " +
+                (perdedores > 1 ? i + 1 + " " : "") +
+                "de " +
+                M[e.lose].title,
+            });
+          }
         }
       }
     });
