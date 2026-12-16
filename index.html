@@ -1,83 +1,105 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<title>Ibsen Fest</title>
-<meta name="claude:search" content="Página del torneo de Smash Ibsen Fest. Muestra el bracket completo: 12 llaves de 12vos, repechaje, triple amenaza, rondas siguientes, semifinales y final. Un botón Empezar combate presenta a cada rival con su foto y su canción durante 3 segundos. Estilo de arcade de lucha en rojo, cian y dorado sobre fondo oscuro.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css">
+  <meta charset="utf-8">
+  <title>Ibsen Fest</title>
+  <meta name="claude:search"
+    content="Página del torneo de Smash Ibsen Fest. Muestra el bracket completo: 12 llaves de 12vos, repechaje, triple amenaza, rondas siguientes, semifinales y final. Un botón Empezar combate presenta a cada rival con su foto y su canción durante 3 segundos. Estilo de arcade de lucha en rojo, cian y dorado sobre fondo oscuro.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
-<header class="bar">
-  <div class="wrap">
-    <div class="brand">IBSEN <b>FEST</b></div>
-    <div id="net" role="status"></div>
-    <div id="now"><span id="nowtxt"></span><button class="btn small" id="nowstop" type="button">Parar</button></div>
-    
-    <button class="btn" id="adminbtn" type="button" hidden>Modo organizador: sí</button>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="ghost" aria-hidden="true">999%</div>
-  <div class="wrap">
-    <div class="kicker">Torneo de Smash · Eliminación con segunda oportunidad</div>
-    <h1 class="title"><span>Ibsen</span><span class="f">Fest</span></h1>
-    <div class="infoline"><span id="info"></span><button class="btn small" id="infoedit" type="button" hidden>Editar</button></div>
-    <div id="stats"></div>
-  </div>
-</section>
-
-<main>
-  <section class="blk">
+  <header class="bar">
     <div class="wrap">
-      <div class="sh"><h2>Cómo se juega</h2></div>
-      <ol class="rules">
-        <li><b>Sorteo de 12vos.</b> 12 llaves, de la A a la L. La F y la L son triple amenaza; el resto es 1 vs 1.</li>
-        <li><b>Gana y avanza.</b> Quien gana su llave pasa de ronda.</li>
-        <li><b>Segunda oportunidad.</b> Los perdedores de A–D, E–H e I–L se enfrentan entre sí en el repechaje.</li>
-        <li><b>Triple amenaza.</b> Los 3 ganadores de repechaje pelean juntos. El ganador entra a semifinales.</li>
-        <li><b>Sin tercera vida.</b> Quien pierde en el repechaje o en la triple amenaza queda eliminado.</li>
-      </ol>
+      <div class="brand">IBSEN <b>FEST</b></div>
+      <div id="net" role="status"></div>
+      <div id="now"><span id="nowtxt"></span><button class="btn small" id="nowstop" type="button">Parar</button></div>
+
+      <button class="btn" id="adminbtn" type="button" hidden>Modo organizador: sí</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="ghost" aria-hidden="true">999%</div>
+    <div class="wrap">
+      <div class="kicker">Torneo de Smash · Eliminación con segunda oportunidad</div>
+      <h1 class="title"><span>Ibsen</span><span class="f">Fest</span></h1>
+      <div class="infoline"><span id="info"></span><button class="btn small" id="infoedit" type="button"
+          hidden>Editar</button></div>
+      <div id="stats"></div>
     </div>
   </section>
 
-  <section class="blk">
-    <div class="wrap">
-      <div class="sh"><span class="n">RONDA 1</span><h2>12vos de final</h2></div>
-      <p class="sub">Pulsa «Empezar combate» para presentar a los rivales uno por uno, con su foto y su canción. Cuando termine el combate, marca al ganador.</p>
-      <div class="grid" id="r1"></div>
-    </div>
-  </section>
+  <main>
+    <section class="blk">
+      <div class="wrap">
+        <div class="sh">
+          <h2>Cómo se juega</h2>
+        </div>
+        <ol class="rules">
+          <li><b>Sorteo de 12vos.</b> 12 llaves, de la A a la L. La F y la L son triple amenaza; el resto es 1 vs 1.
+          </li>
+          <li><b>Gana y avanza.</b> Quien gana su llave pasa de ronda.</li>
+          <li><b>Segunda oportunidad.</b> Los perdedores de A–D, E–H e I–L se enfrentan entre sí en el repechaje.</li>
+          <li><b>Triple amenaza.</b> Los 3 ganadores de repechaje pelean juntos. El ganador entra a semifinales.</li>
+          <li><b>Sin tercera vida.</b> Quien pierde en el repechaje o en la triple amenaza queda eliminado.</li>
+        </ol>
+      </div>
+    </section>
 
-  <section class="blk">
-    <div class="wrap">
-      <div class="sh"><span class="n">SEGUNDA OPORTUNIDAD</span><h2>Repechaje y triple amenaza</h2></div>
-      <p class="sub">Los perdedores de cada grupo de llaves aparecen aquí solos. El ganador de cada repechaje sube a la triple amenaza.</p>
-      <div class="grid" id="rp"></div>
-    </div>
-  </section>
+    <section class="blk">
+      <div class="wrap">
+        <div class="sh"><span class="n">RONDA 1</span>
+          <h2>12vos de final</h2>
+        </div>
+        <p class="sub">Pulsa «Empezar combate» para presentar a los rivales uno por uno, con su foto y su canción.
+          Cuando termine el combate, marca al ganador.</p>
+        <div class="grid" id="r1"></div>
+      </div>
+    </section>
 
-  <section class="blk">
-    <div class="wrap">
-      <div class="sh"><span class="n">RUMBO AL TÍTULO</span><h2>Camino a la final</h2></div>
-      <p class="sub">Los cruces siguen el orden de las llaves: ganador de A contra ganador de B, ganador de C contra ganador de D, y así. El ganador de la triple amenaza entra directo a semifinales.</p>
-      <div class="tree" id="tree" tabindex="0" aria-label="Rondas siguientes, desliza para ver todas"></div>
-      <div id="champ"></div>
-    </div>
-  </section>
-</main>
+    <section class="blk">
+      <div class="wrap">
+        <div class="sh"><span class="n">SEGUNDA OPORTUNIDAD</span>
+          <h2>Repechaje y triple amenaza</h2>
+        </div>
+        <p class="sub">Los perdedores de cada grupo de llaves aparecen aquí solos. El ganador de cada repechaje sube a
+          la triple amenaza.</p>
+        <div class="grid" id="rp"></div>
+      </div>
+    </section>
 
-<footer><div class="wrap">Ibsen Fest · Toca a un jugador para ver su foto y escuchar su canción.</div></footer>
+    <section class="blk">
+      <div class="wrap">
+        <div class="sh"><span class="n">RUMBO AL TÍTULO</span>
+          <h2>Camino a la final</h2>
+        </div>
+        <p class="sub">Los cruces siguen el orden de las llaves: ganador de A contra ganador de B, ganador de C contra
+          ganador de D, y así. El ganador de la triple amenaza entra directo a semifinales.</p>
+        <div class="tree" id="tree" tabindex="0" aria-label="Rondas siguientes, desliza para ver todas"></div>
+        <div id="champ"></div>
+      </div>
+    </section>
+  </main>
 
-<div id="overlays"></div>
-<audio id="bgm" preload="auto"></audio>
+  <footer>
+    <div class="wrap">Ibsen Fest · Toca a un jugador para ver su foto y escuchar su canción.</div>
+  </footer>
 
-<script src="app.js"></script>
+  <div id="overlays"></div>
+  <audio id="bgm" preload="auto"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="vivo.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>
