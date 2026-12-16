@@ -1,14 +1,14 @@
 {
-  "A1": { "Mireya": "", "photo": "", "song": "" }, "A2": { "Laura": "", "photo": "", "song": "" },
-  "B1": { "Mike": "", "photo": "", "song": "" }, "B2": { "Naomi": "", "photo": "", "song": "" },
-  "C1": { "Licuados": "", "photo": "", "song": "" }, "C2": { "Laisha": "", "photo": "", "song": "" },
-  "D1": { "Cesar": "", "photo": "", "song": "" }, "D2": { "Kronitos": "", "photo": "", "song": "" },
+  "A1": { "name": "Mireya", "photo": "images/Mireya.png", "song": "" }, "A2": { "name": "Laura", "photo": "images/Laura.png", "song": "" },
+  "B1": { "name": "Mike", "photo": "images/Mike.png", "song": "" }, "B2": { "name": "Naomi", "photo": "images/Naomi.png", "song": "" },
+  "C1": { "name": "Licuados", "photo": "images/Licuados.png", "song": "" }, "C2": { "name": "Laisha", "photo": "images/Laisha.png", "song": "" },
+  "D1": { "name": "Cesar", "photo": "images/Cesar.png", "song": "" }, "D2": { "name": "Kronitos", "photo": "images/Kronitos.png", "song": "" },
   "E1": { "Robertxd": "", "photo": "", "song": "" }, "E2": { "Diego": "", "photo": "", "song": "" },
-  "F1": { "AlanSpaidy": "", "photo": "", "song": "" }, "F2": { "Erickolink": "", "photo": "", "song": "" }, "F3": { "Pit": "", "photo": "", "song": "" },
-  "G1": { "Ismael Sosa": "", "photo": "", "song": "" }, "G2": { "Coral": "", "photo": "", "song": "" },
-  "H1": { "Ibsen": "", "photo": "", "song": "" }, "H2": { "Luis Fernando": "", "photo": "", "song": "" },
-  "I1": { "DarkBaby": "", "photo": "", "song": "" }, "I2": { "Javi": "", "photo": "", "song": "" },
-  "J1": { "PapiChulo": "", "photo": "", "song": "" }, "J2": { "Hazael": "", "photo": "", "song": "" },
-  "K1": { "YuKaren": "", "photo": "", "song": "" }, "K2": { "Judith": "", "photo": "", "song": "" },
-  "L1": { "Ishma": "", "photo": "", "song": "" }, "L2": { "Luisa": "", "photo": "", "song": "" }, "L3": { "Annett": "", "photo": "", "song": "" }
+  "F1": { "name": "Alanspaidy", "photo": "images/Alanspaidy.png", "song": "" }, "F2": { "name": "Erickolink", "photo": "images/Erickolink.png", "song": "" }, "F3": { "name": "Pit", "photo": "images/Pit.png", "song": "" },
+  "G1": { "name": "Ismael Sosa", "photo": "images/Ismaelandia.png", "song": "" }, "G2": { "name": "Coral", "photo": "images/Coral.png", "song": "" },
+  "H1": { "name": "Ibsen", "photo": "images/Ibsen.png", "song": "" }, "H2": { "name": "Luis Fernando", "photo": "images/Luisfernando.png", "song": "" },
+  "I1": { "name": "DarkBaby", "photo": "images/DarkBaby.png", "song": "" }, "I2": { "name": "Javi", "photo": "images/Javi.png", "song": "" },
+  "J1": { "name": "PapiChulo", "photo": "images/Papichulo.png", "song": "" }, "J2": { "name": "Hazael", "photo": "images/Hazael.png", "song": "" },
+  "K1": { "name": "YuKaren", "photo": "images/yukaren.png", "song": "" }, "K2": { "name": "Judith", "photo": "images/Judith.png", "song": "" },
+  "L1": { "name": "Ishma", "photo": "images/Ishma.png", "song": "" }, "L2": { "name": "Luisa", "photo": "images/Luisa.png", "song": "" }, "L3": { "name": "Annette", "photo": "images/Annett.png", "song": "" }
 }
