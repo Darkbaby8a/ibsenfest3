@@ -1,5 +1,5 @@
 /* ===== Colores y fuentes ===== */
-#nl-card{display:none;}
+#nl-badge-frame{display:none;}
 :root {
   --ink:#0c0a1d; --panel:#16132e; --panel2:#1d1940; --line:#2e2960; --paper:#f3f0ff; --mute:#9a95c4;
   --red:#ff3b4e; --cyan:#22d3ee; --gold:#ffd23f;
