@@ -261,6 +261,17 @@
     location.hash = location.hash === "#votar" ? "torneo" : "votar";
   };
   window.addEventListener("hashchange", vista);
+
+  if (admin) {
+    var borrar = el("button", "btn", "Reiniciar votaciones");
+    borrar.type = "button";
+    borrar.onclick = function () {
+      if (!confirm("¿Borrar todos los votos? No se puede deshacer.")) return;
+      delete estado.votos;
+      difundir();
+    };
+    barra.append(borrar);
+  }
   barra.append(pestana);
   vista();
 
