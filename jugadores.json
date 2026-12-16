@@ -3,7 +3,7 @@
   "B1": { "name": "Mike", "photo": "images/Mike.png", "song": "" }, "B2": { "name": "Naomi", "photo": "images/Naomi.png", "song": "" },
   "C1": { "name": "Licuados", "photo": "images/Licuados.png", "song": "" }, "C2": { "name": "Laisha", "photo": "images/Laisha.png", "song": "" },
   "D1": { "name": "Cesar", "photo": "images/Cesar.png", "song": "" }, "D2": { "name": "Kronitos", "photo": "images/Kronitos.png", "song": "" },
-  "E1": { "Robertxd": "", "photo": "", "song": "" }, "E2": { "Diego": "", "photo": "", "song": "" },
+  "E1": { "name": "Robertxd", "photo": "images/Robertxd.png", "song": "" }, "E2": { "name": "Diego", "photo": "images/Diego.png", "song": "" },
   "F1": { "name": "Alanspaidy", "photo": "images/Alanspaidy.png", "song": "" }, "F2": { "name": "Erickolink", "photo": "images/Erickolink.png", "song": "" }, "F3": { "name": "Pit", "photo": "images/Pit.png", "song": "" },
   "G1": { "name": "Ismael Sosa", "photo": "images/Ismaelandia.png", "song": "" }, "G2": { "name": "Coral", "photo": "images/Coral.png", "song": "" },
   "H1": { "name": "Ibsen", "photo": "images/Ibsen.png", "song": "" }, "H2": { "name": "Luis Fernando", "photo": "images/Luisfernando.png", "song": "" },
