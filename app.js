@@ -65,19 +65,20 @@
     });
   });
 
-  // Repechajes: [id, llaves de las que salen los perdedores]
+  // Repechajes: 'F:0' = primer perdedor de la llave F, 'F:1' = segundo
   [
-    ["RP1", "A", "B", "C", "D"],
-    ["RP2", "E", "F", "G", "H"],
-    ["RP3", "I", "J", "K", "L"],
+    ["RP1", ["A", "B", "C", "D"], "A, B, C, D"],
+    ["RP2", ["E", "F:0", "L:1", "G", "H"], "E, F, G, H, L"],
+    ["RP3", ["I", "J", "F:1", "K", "L:0"], "F, I, J, K, L"],
   ].forEach(function (r, i) {
     addMatch({
       id: r[0],
       round: "rp",
       title: "Repechaje " + (i + 1),
-      fmt: "Perdedores de " + r.slice(1).join(", "),
-      entries: r.slice(1).map(function (x) {
-        return { lose: x };
+      fmt: "Perdedores de " + r[2],
+      entries: r[1].map(function (x) {
+        var p = x.split(":");
+        return { lose: p[0], n: p[1] ? Number(p[1]) : null };
       }),
     });
   });
@@ -173,21 +174,18 @@
       } else if (e.lose) {
         var winner = winnerOf(e.lose);
         if (winner) {
-          entriesOf(e.lose).forEach(function (x) {
-            if (x.slot && x.slot !== winner) out.push({ slot: x.slot });
+          var caidos = entriesOf(e.lose).filter(function (x) {
+            return x.slot !== winner;
+          });
+          (e.n === null ? caidos : [caidos[e.n]]).forEach(function (x) {
+            out.push({ slot: x.slot });
           });
         } else {
-          var perdedores = M[e.lose].entries.length - 1;
-          for (var i = 0; i < perdedores; i++) {
-            out.push({
-              slot: null,
-              label:
-                "Perdedor " +
-                (perdedores > 1 ? i + 1 + " " : "") +
-                "de " +
-                M[e.lose].title,
-            });
-          }
+          var numero = e.n === null ? "" : e.n + 1 + " ";
+          out.push({
+            slot: null,
+            label: "Perdedor " + numero + "de " + M[e.lose].title,
+          });
         }
       }
     });
