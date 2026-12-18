@@ -7,7 +7,7 @@
   "C1": {"name": "Licuados", "photo": "images/Licuados.png", "song": "songs/canciongeneral.mp4", "voz": "songs/Licuados.mp3"},
   "C2": {"name": "Laisha", "photo": "images/Laisha.png", "song": "songs/canciongeneral.mp4", "voz": "songs/Laisha.mp3"},
   "D1": {"name": "Cesar", "photo": "images/Cesar.png", "song": "songs/canciongeneral.mp4", "voz": "songs/cesar.mp3"},
-  "D2": {"name": "Kronitos", "photo": "images/Kronitos.png", "song": "songs/canciongeneral.mp4", "voz": "songs/Kronitos.mp3"},
+  "D2": {"name": "Kronitos", "photo": "images/Kronitos.png", "song": "songs/cancionkronitos.mp3", "voz": "songs/Kronitos.mp3"},
   "E1": {"name": "Robertxd", "photo": "images/Robertxd.png", "song": "songs/cancionrobert.mp4", "voz": "songs/Robert-equis-de.mp3"},
   "E2": {"name": "Diego", "photo": "images/Diego.png", "song": "songs/canciongeneral.mp4", "voz": "songs/Diego.mp3"},
   "F1": {"name": "Alanspaidy", "photo": "images/Alanspaidy.png", "song": "songs/canciongeneral.mp4", "voz": "songs/alanspaidy.mp3"},

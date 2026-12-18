@@ -191,7 +191,11 @@
     terminar = null;
     clearTimeout(reloj);
     audio.pause();
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (
+      window.speechSynthesis &&
+      (speechSynthesis.speaking || speechSynthesis.pending)
+    )
+      speechSynthesis.cancel();
   }
   // Usa el archivo "voz" del JSON; si no existe, el navegador dice el nombre
   window.presentar = function (jugador, nombre, despues) {
@@ -205,9 +209,15 @@
       var t = new SpeechSynthesisUtterance(nombre + "!");
       t.lang = "es-MX";
       t.onend = t.onerror = fin;
-      speechSynthesis.speak(t);
+      window.__ibsenUtt = t; // referencia viva: si no, Chrome puede descartarla y onend nunca llega
+      // pequeña pausa: hablar justo después de cancel() a veces se queda mudo y se espera al reloj de 6 s
+      setTimeout(function () {
+        if (!terminar) return;
+        speechSynthesis.resume();
+        speechSynthesis.speak(t);
+      }, 80);
     }
-    reloj = setTimeout(fin, 6000);
+    reloj = setTimeout(fin, 3500);
     if (!jugador.voz) return decir();
     audio.src = jugador.voz;
     audio.onended = fin;

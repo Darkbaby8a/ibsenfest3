@@ -20,7 +20,7 @@
        { win: 'A' }    → ganador del combate A
        { lose: 'A' }   → perdedor del combate A
      ===================================================== */
-  var FIGHT_SECONDS = 3; // segundos por jugador en "Empezar combate"
+  var FIGHT_SECONDS = 12; // segundos que suena la canción de cada jugador en "Empezar combate"
   var SONG_MS = FIGHT_SECONDS * 1000;
 
   // Llaves de 12vos: [letra, cantidad de jugadores]
@@ -268,10 +268,45 @@
     stopSong();
     var p = player(slot);
     if (!p.song) return;
-    bgm.src = mediaUrl(p.song);
+    var url = mediaUrl(p.song);
+    if (bgm.getAttribute("src") !== url) bgm.src = url;
+    try {
+      bgm.currentTime = 0;
+    } catch (e) {}
     bgm.play().catch(function () {});
     nowSlot = slot;
     updateNow();
+  }
+  // Carga la canción en el reproductor SIN sonar, para que arranque al instante
+  function prepareSong(slot) {
+    var p = player(slot);
+    if (!p.song) return;
+    var url = mediaUrl(p.song);
+    if (bgm.getAttribute("src") !== url) {
+      bgm.src = url;
+      bgm.load();
+    }
+  }
+  // Descarga en segundo plano (caché del navegador) las canciones de una lista de jugadores
+  var preloaded = {};
+  function preloadSongs(slots) {
+    slots.forEach(function (s) {
+      var p = player(s);
+      if (!p.song && !p.voz) return;
+      if (preloaded[s + p.song] || preloaded[s + p.voz]) return;
+      if (p.song) {
+        var a = new Audio();
+        a.preload = "auto";
+        a.src = mediaUrl(p.song);
+        preloaded[s + p.song] = a;
+      }
+      if (p.voz && !preloaded[s + p.voz]) {
+        var v = new Audio();
+        v.preload = "auto";
+        v.src = p.voz;
+        preloaded[s + p.voz] = v;
+      }
+    });
   }
   function stopSong() {
     bgm.pause();
@@ -421,6 +456,7 @@
       }
       cards[slots[i]].classList.add("on");
       stopSong();
+      prepareSong(slots[i]); // se carga mientras se hace la presentación
       presentar(player(slots[i]), nameOf(slots[i]), function () {
         if (decided || !o.isConnected) return;
         playSong(slots[i]);
@@ -552,6 +588,7 @@
     );
 
     o = overlay("rays versus", vs, m.title);
+    preloadSongs(slots); // todas las canciones se descargan desde el inicio
     intro(0);
   }
 
@@ -925,6 +962,7 @@
     }
 
     var openCard = function () {
+      if (!(canEdit && adminOn) && p.song && nowSlot !== slot) playSong(slot);
       var kicker = isWinner
         ? matchId === "FIN"
           ? "Campeón del Ibsen Fest"
@@ -1091,6 +1129,8 @@
     box.replaceChildren();
     if (champ) {
       var openChamp = function () {
+        if (!(canEdit && adminOn) && player(champ).song && nowSlot !== champ)
+          playSong(champ);
         showSpot(champ, "Campeón del Ibsen Fest", true);
       };
       box.append(
